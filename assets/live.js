@@ -17,9 +17,16 @@
   const copy = $("copy"); copy.hidden = false;
   copy.onclick = () => navigator.clipboard.writeText(C.MINT).then(() => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy", 1500); });
 
+  const RPCS = [C.RPC, "https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"].filter((v, i, a) => v && a.indexOf(v) === i);
   const rpc = async (method, params) => {
-    const r = await fetch(C.RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-    const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result;
+    let last;
+    for (const url of RPCS) {
+      try {
+        const r = await fetch(url, { method: "POST", cache: "no-store", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+        const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result;
+      } catch (e) { last = e; }
+    }
+    throw last;
   };
   const u64 = (d, o) => { let v = 0n; for (let i = 7; i >= 0; i--) v = (v << 8n) | BigInt(d[o + i]); return v; };
   const fmt = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
@@ -65,6 +72,10 @@
     }).join("");
   }
 
-  const run = () => Promise.allSettled([figures(), feed()]).then(r => { $("live-note").textContent = r.some(x => x.status === "rejected") ? "Some figures could not be loaded right now. They refresh every minute." : "Read directly from Solana in your browser. Refreshes every minute."; });
-  run(); setInterval(run, 60000);
+  const run = () => Promise.allSettled([figures(), feed()]).then(r => {
+    const t = new Date().toLocaleTimeString();
+    $("live-note").textContent = r.some(x => x.status === "rejected") ? `Some figures could not be loaded (retrying every 30 seconds). Last attempt ${t}.` : `Live from Solana · updated ${t} · refreshes every 30 seconds`;
+  });
+  run(); setInterval(run, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) run(); });
 })();
