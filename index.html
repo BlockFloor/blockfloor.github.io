@@ -6,7 +6,7 @@
 <title>Block Floor ($BFLOOR): every Bitcoin block burns it</title>
 <meta name="description" content="Block Floor ($BFLOOR) is a Solana token with a rising floor. Every Bitcoin block, creator fees buy $BFLOOR and burn it, with the block height written on-chain.">
 <meta property="og:title" content="Block Floor ($BFLOOR)">
-<meta property="og:description" content="Every Bitcoin block burns it. The floor only rises.">
+<meta property="og:description" content="Every Bitcoin block burns it. Every burn lifts the floor.">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
@@ -18,7 +18,7 @@
   <img class="logo" src="assets/logo.png" alt="Block Floor logo" width="120" height="120">
   <h1>BLOCK <span>FLOOR</span></h1>
   <div class="ticker">$BFLOOR</div>
-  <p class="lead">Every Bitcoin block burns it. <strong>The floor only rises.</strong></p>
+  <p class="lead">Every Bitcoin block burns it. <strong>Every burn lifts the floor.</strong></p>
   <div class="ca" id="ca-box">
     <span class="label">Contract address</span>
     <code id="ca">Published here at launch</code>
@@ -47,14 +47,16 @@
     <li><b>Trading pays a creator fee.</b> Every trade on pump.fun pays a 0.30% creator fee. Half of it goes automatically, on-chain, to the public burn-engine wallet.</li>
     <li><b>Bitcoin sets the clock.</b> Each time a new Bitcoin block is mined, roughly every ten minutes, the engine sends one Solana transaction.</li>
     <li><b>Buy and burn in one step.</b> That transaction buys $BFLOOR with SOL and burns every token it bought. It also writes the Bitcoin block height and hash into the transaction memo.</li>
-    <li><b>The floor rises.</b> Burned tokens can never be sold back, but the SOL that bought them stays in the pool. So even if every holder sold, the price could not return to where it started, and each burn lifts that level a little more.</li>
+    <li><b>The floor rises.</b> Burned tokens can never be sold back, but the SOL that bought them stays in the pool. Each burn lifts the lowest price the token could fall to, even if every holder sold.</li>
   </ol>
 </section>
 
 <section id="floor-explained">
   <h2>What "floor" means here</h2>
-  <p>The floor is the price $BFLOOR would reach if every token still held were sold back to the pool at once. It is calculated from the pool's on-chain reserves and the number of tokens burned, and anyone can recompute it. It never decreases: trades move the price above it, and burns move it up.</p>
-  <p>The floor is measured in SOL, so its dollar value moves with the price of SOL. It rises gradually, as fast as trading fees fund burns. It guarantees a minimum, not a profit.</p>
+  <p>The floor is the price $BFLOOR would reach if every token still held were sold back to the pool at once. It is calculated from the pool's on-chain reserves and the number of tokens burned, and anyone can recompute it. Trades move the price above it, and each burn moves it up.</p>
+  <p><b>While on the pump.fun bonding curve</b> (before about 85 SOL has been raised), the floor starts at the launch price and can only rise.</p>
+  <p><b>At graduation</b> to PumpSwap, pump.fun moves part of the raised SOL (about 17.6 SOL) out of the pool. That lowers the floor once, to roughly 63% of the launch price. From then on, every burn raises it again.</p>
+  <p>The floor is measured in SOL, so its dollar value moves with the price of SOL. It rises gradually, as fast as trading fees fund burns. It is a minimum, not a promise of profit.</p>
 </section>
 
 <section id="verify">
@@ -84,7 +86,7 @@
   <h2>Risks</h2>
   <ul class="risks">
     <li>$BFLOOR is a speculative token with no promise of profit. Its price can fall to the floor at any time.</li>
-    <li>The floor is in SOL and rises only as fast as trading fees fund burns. With little trading, burns are small.</li>
+    <li>The floor is in SOL and rises only as fast as trading fees fund burns. With little trading, burns are small. At graduation to PumpSwap the floor drops once, to about 63% of the launch price.</li>
     <li>The engine is run by the project. If it stops, burns stop, but the floor already reached stays.</li>
     <li>The creator may sell some of their holding. Any sale is public on-chain.</li>
     <li>Only spend what you can afford to lose. Nothing on this page is financial advice.</li>
