@@ -1,0 +1,9 @@
+{
+  "name": "Block Floor",
+  "symbol": "BFLOOR",
+  "description": "Every Bitcoin block burns it. Every burn lifts the floor. Each time a Bitcoin block is mined, creator fees buy $BFLOOR and burn it in one Solana transaction, with the block height and hash in the memo. Verify every burn on-chain.",
+  "image": "https://blockfloor.github.io/assets/bfloor.png",
+  "showName": true,
+  "createdOn": "https://pump.fun",
+  "website": "https://blockfloor.github.io/"
+}
