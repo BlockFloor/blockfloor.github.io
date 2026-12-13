@@ -10,6 +10,7 @@
   $("links").innerHTML = links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`).join("");
   if (C.ENGINE) $("engine-addr").textContent = C.ENGINE;
   if (C.CREATOR) $("creator-addr").textContent = C.CREATOR;
+  if (C.HOLDER) $("holder-addr").textContent = C.HOLDER;
   if (!C.MINT) return;
 
   $("ca").textContent = C.MINT;
@@ -27,7 +28,8 @@
   const curvePda = async () => C.CURVE || null;
 
   async function figures() {
-    const sup = BigInt((await rpc("getTokenSupply", [C.MINT])).value.amount);
+    const mi = await rpc("getAccountInfo", [C.MINT, { encoding: "base64", dataSlice: { offset: 36, length: 8 } }]);
+    const sup = u64(Uint8Array.from(atob(mi.value.data[0]), ch => ch.charCodeAt(0)), 0); // SPL mint supply at byte 36
     const burned = SUPPLY0 - sup;
     $("burned").textContent = fmt(Number(burned) / 1e6);
     const curve = await curvePda();

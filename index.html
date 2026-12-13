@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
-<script src="config.js"></script>
+<script src="config.js?v=launch1"></script>
 </head>
 <body>
 <header class="hero">
@@ -66,7 +66,8 @@
   <p>Match the height and hash against any Bitcoin explorer. The engine only buys and burns; it has no sell function.</p>
   <ul class="facts">
     <li><span>Burn-engine wallet</span><code id="engine-addr">Published before launch</code></li>
-    <li><span>Creator wallet</span><code id="creator-addr">Published at launch</code></li>
+    <li><span>Launch (creator) wallet</span><code id="creator-addr">Published at launch</code></li>
+    <li><span>Holder of the launch buy</span><code id="holder-addr">Published at launch</code></li>
   </ul>
 </section>
 
@@ -77,8 +78,8 @@
     <li><span>Launch</span><span>pump.fun fair launch: no presale, no team allocation</span></li>
     <li><span>Mint and freeze authority</span><span>None (set by pump.fun)</span></li>
     <li><span>Trading fee</span><span>1.25% per trade on the pump.fun curve: 0.95% to pump.fun, 0.30% creator fee</span></li>
-    <li><span>Creator fee split</span><span>50% burn engine · 50% creator wallet (fixed on-chain, cannot be changed)</span></li>
-    <li><span>Creator's holding</span><span>About 1.7%, bought in the launch transaction at the public price and held in the creator wallet above</span></li>
+    <li><span>Creator fee split</span><span>50% burn engine · 50% holder wallet (locked on-chain, cannot be changed)</span></li>
+    <li><span>Creator's holding</span><span>1.74% (17,376,518 tokens), bought for 0.5 SOL in the launch transaction at the public price, then moved to the holder wallet above</span></li>
   </ul>
 </section>
 
@@ -95,6 +96,6 @@
 </main>
 
 <footer><p>Block Floor ($BFLOOR) · on Solana · burns timed by Bitcoin blocks</p></footer>
-<script src="assets/live.js"></script>
+<script src="assets/live.js?v=launch1"></script>
 </body>
 </html>
