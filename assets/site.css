@@ -1,0 +1,39 @@
+:root{--bg:#0b0c0f;--panel:#14161b;--line:#262a31;--text:#f1ece4;--muted:#a9a196;--orange:#f7931a;--orange2:#ffb347}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 70% 40% at 50% 0%,#2a1806 0%,var(--bg) 60%);color:var(--text);font:17px/1.6 "Noto Sans","Inter","Segoe UI",system-ui,sans-serif}
+.hero{text-align:center;padding:56px 20px 28px;max-width:860px;margin:0 auto}
+.logo{border-radius:28px;box-shadow:0 0 50px rgba(247,147,26,.3)}
+h1{font-size:clamp(40px,8vw,72px);letter-spacing:4px;margin:18px 0 6px;line-height:1}
+h1 span{color:var(--orange)}
+.ticker{display:inline-block;border:2px solid var(--orange);color:var(--orange2);border-radius:999px;padding:2px 14px;font-weight:700;letter-spacing:2px}
+.lead{font-size:22px;color:#e9dccb;margin:18px 0}
+.lead strong{color:var(--orange2)}
+.ca{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px auto 8px;max-width:720px}
+.ca .label{color:var(--muted);font-size:14px}
+code{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:14px;word-break:break-all;color:var(--orange2)}
+button{background:var(--orange);color:#111;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+.fine{color:var(--muted);font-size:14px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.links a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:8px 16px;border-radius:10px}
+.links a:hover{border-color:var(--orange)}
+main{max-width:960px;margin:0 auto;padding:0 20px 40px}
+section{background:rgba(20,22,27,.75);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:22px 0}
+h2{margin:0 0 14px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tile{background:#0f1114;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile .label{color:var(--muted);font-size:14px}
+.tile .value{font-size:26px;font-weight:800;color:var(--orange2);margin:6px 0}
+.tile .src{color:var(--muted);font-size:12px}
+.feed{list-style:none;padding:0;margin:16px 0 0;max-height:260px;overflow:auto}
+.feed li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 2px;font-size:14px}
+.feed a{color:var(--orange2)}
+.steps li{margin:10px 0}
+.steps b{color:var(--orange2)}
+pre{background:#0f1114;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--orange2);white-space:pre-wrap}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding:10px 0}
+.facts li span:first-child{color:var(--muted);min-width:180px}
+.facts li span:last-child,.facts li code{text-align:right}
+.risks li{margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
+@media(max-width:600px){.facts li{flex-direction:column;gap:2px}.facts li span:last-child,.facts li code{text-align:left}}

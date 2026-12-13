@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block Floor ($BFLOOR): every Bitcoin block burns it</title>
+<meta name="description" content="Block Floor ($BFLOOR) is a Solana token with a rising floor. Every Bitcoin block, creator fees buy $BFLOOR and burn it, with the block height written on-chain.">
+<meta property="og:title" content="Block Floor ($BFLOOR)">
+<meta property="og:description" content="Every Bitcoin block burns it. The floor only rises.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="assets/logo.png" alt="Block Floor logo" width="120" height="120">
+  <h1>BLOCK <span>FLOOR</span></h1>
+  <div class="ticker">$BFLOOR</div>
+  <p class="lead">Every Bitcoin block burns it. <strong>The floor only rises.</strong></p>
+  <div class="ca" id="ca-box">
+    <span class="label">Contract address</span>
+    <code id="ca">Published here at launch</code>
+    <button id="copy" hidden>Copy</button>
+  </div>
+  <p class="fine">This page is the only official source for the contract address. Tokens with a similar name at any other address are not connected to this project.</p>
+  <nav class="links" id="links"></nav>
+</header>
+
+<main>
+<section id="live">
+  <h2>Live on-chain</h2>
+  <div class="grid">
+    <article class="tile"><span class="label">Floor price</span><div class="value" id="floor">—</div><span class="src">lowest price if every holder sold</span></article>
+    <article class="tile"><span class="label">Tokens burned</span><div class="value" id="burned">—</div><span class="src">permanently removed</span></article>
+    <article class="tile"><span class="label">Block burns, last 24 h</span><div class="value" id="burns24">—</div><span class="src">one per Bitcoin block</span></article>
+    <article class="tile"><span class="label">Last Bitcoin block burned</span><div class="value" id="lastblock">—</div><span class="src" id="lastblock-src">—</span></article>
+  </div>
+  <ul class="feed" id="feed"></ul>
+  <p class="fine" id="live-note">Figures are read directly from Solana in your browser. They appear once the token is live.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Trading pays a creator fee.</b> Every trade on pump.fun pays a 0.30% creator fee. Half of it goes automatically, on-chain, to the public burn-engine wallet.</li>
+    <li><b>Bitcoin sets the clock.</b> Each time a new Bitcoin block is mined, roughly every ten minutes, the engine sends one Solana transaction.</li>
+    <li><b>Buy and burn in one step.</b> That transaction buys $BFLOOR with SOL and burns every token it bought. It also writes the Bitcoin block height and hash into the transaction memo.</li>
+    <li><b>The floor rises.</b> Burned tokens can never be sold back, but the SOL that bought them stays in the pool. So even if every holder sold, the price could not return to where it started, and each burn lifts that level a little more.</li>
+  </ol>
+</section>
+
+<section id="floor-explained">
+  <h2>What "floor" means here</h2>
+  <p>The floor is the price $BFLOOR would reach if every token still held were sold back to the pool at once. It is calculated from the pool's on-chain reserves and the number of tokens burned, and anyone can recompute it. It never decreases: trades move the price above it, and burns move it up.</p>
+  <p>The floor is measured in SOL, so its dollar value moves with the price of SOL. It rises gradually, as fast as trading fees fund burns. It guarantees a minimum, not a profit.</p>
+</section>
+
+<section id="verify">
+  <h2>Don't trust, verify</h2>
+  <p>Every engine transaction carries a memo in this format:</p>
+  <pre>Block Floor burn | Bitcoin block &lt;height&gt; | &lt;block hash&gt;</pre>
+  <p>Match the height and hash against any Bitcoin explorer. The engine only buys and burns; it has no sell function.</p>
+  <ul class="facts">
+    <li><span>Burn-engine wallet</span><code id="engine-addr">Published before launch</code></li>
+    <li><span>Creator wallet</span><code id="creator-addr">Published at launch</code></li>
+  </ul>
+</section>
+
+<section id="details">
+  <h2>Token details</h2>
+  <ul class="facts">
+    <li><span>Supply</span><span>1,000,000,000 at launch, decreasing with every burn</span></li>
+    <li><span>Launch</span><span>pump.fun fair launch: no presale, no team allocation</span></li>
+    <li><span>Mint and freeze authority</span><span>None (set by pump.fun)</span></li>
+    <li><span>Trading fee</span><span>1.25% per trade on the pump.fun curve: 0.95% to pump.fun, 0.30% creator fee</span></li>
+    <li><span>Creator fee split</span><span>50% burn engine · 50% creator wallet (fixed on-chain, cannot be changed)</span></li>
+    <li><span>Creator's holding</span><span>About 1.7%, bought in the launch transaction at the public price and held in the creator wallet above</span></li>
+  </ul>
+</section>
+
+<section id="risks">
+  <h2>Risks</h2>
+  <ul class="risks">
+    <li>$BFLOOR is a speculative token with no promise of profit. Its price can fall to the floor at any time.</li>
+    <li>The floor is in SOL and rises only as fast as trading fees fund burns. With little trading, burns are small.</li>
+    <li>The engine is run by the project. If it stops, burns stop, but the floor already reached stays.</li>
+    <li>The creator may sell some of their holding. Any sale is public on-chain.</li>
+    <li>Only spend what you can afford to lose. Nothing on this page is financial advice.</li>
+  </ul>
+</section>
+</main>
+
+<footer><p>Block Floor ($BFLOOR) · on Solana · burns timed by Bitcoin blocks</p></footer>
+<script src="assets/live.js"></script>
+</body>
+</html>
